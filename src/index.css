@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+/* Base variables matching original design with high polish */
+:root {
+  --primary: #1e3a8a;
+  --primary-hover: #1d4ed8;
+  --bg-body: #f8fafc;
+  --card-bg: #ffffff;
+  --border: #cbd5e1;
+  --text: #0f172a;
+  --text-muted: #64748b;
+}
+
+/* ========================================================
+   ESTILOS EXCLUSIVOS DE IMPRESSÃO (RELATÓRIO FINAL / PDF)
+   ======================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm 12mm 12mm 12mm;
+  }
+
+  html, body {
+    background: white !important;
+    color: black !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    font-size: 9.5pt !important;
+    line-height: 1.3 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Esconde controles interativos na impressão */
+  .no-print,
+  button,
+  .btn-upload,
+  .photo-upload-zone,
+  .btn-print,
+  .header-app,
+  header,
+  nav,
+  .print-hidden {
+    display: none !important;
+  }
+
+  /* Exibe elementos específicos de impressão */
+  .print-only {
+    display: block !important;
+  }
+
+  .print-table {
+    display: table !important;
+  }
+
+  .print-header {
+    display: block !important;
+    text-align: center;
+    border-bottom: 2px solid #000;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+  }
+
+  .print-header h1 {
+    font-size: 15pt !important;
+    font-weight: bold !important;
+    text-transform: uppercase;
+    margin: 0 0 2px 0 !important;
+    color: #000 !important;
+  }
+
+  .print-header p {
+    font-size: 8.5pt !important;
+    color: #333 !important;
+    margin: 0 !important;
+  }
+
+  .rdo-card-print {
+    border: 1px solid #64748b !important;
+    border-radius: 0 !important;
+    padding: 8px 10px !important;
+    margin-bottom: 8px !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .rdo-card-print h2 {
+    font-size: 10.5pt !important;
+    font-weight: bold !important;
+    color: #000 !important;
+    border-bottom: 1px solid #000 !important;
+    padding-bottom: 2px !important;
+    margin-bottom: 6px !important;
+    text-transform: uppercase;
+  }
+
+  /* Estilo dos campos no modo relatório */
+  .rdo-field-value {
+    color: #000 !important;
+    font-size: 9.5pt !important;
+    font-weight: 500;
+  }
+
+  .table-input-print {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin-top: 4px !important;
+  }
+
+  .table-input-print th,
+  .table-input-print td {
+    border: 1px solid #000 !important;
+    padding: 4px 8px !important;
+    font-size: 8.5pt !important;
+  }
+
+  .table-input-print th {
+    background-color: #e2e8f0 !important;
+    color: #000 !important;
+    font-weight: bold !important;
+  }
+
+  .preview-grid-print {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  .preview-item-print {
+    border: 1px solid #000 !important;
+    padding: 6px !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    text-align: center;
+    background: #fff !important;
+  }
+
+  .preview-item-print img {
+    width: 100% !important;
+    height: 175px !important;
+    object-fit: contain !important;
+    border-radius: 0 !important;
+    display: block;
+    margin: 0 auto 4px auto !important;
+  }
+
+  .preview-item-print .photo-caption {
+    font-size: 8pt !important;
+    color: #000 !important;
+    text-align: center !important;
+    line-height: 1.2;
+    word-break: break-word;
+  }
+
+  .signatures-container {
+    display: table !important;
+    width: 100% !important;
+    margin-top: 24px !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .signature-box {
+    display: table-cell !important;
+    width: 50% !important;
+    text-align: center !important;
+    vertical-align: bottom !important;
+    padding: 0 16px !important;
+  }
+
+  .signature-line {
+    border-top: 1px solid #000 !important;
+    width: 85% !important;
+    margin: 0 auto 5px auto !important;
+  }
+
+  .signature-box p {
+    font-size: 8.5pt !important;
+    color: #000 !important;
+    margin: 0 !important;
+  }
+}
+
